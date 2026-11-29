@@ -21,4 +21,4 @@
 - 미로찾기 게임
 - 사진/동영상 퍼즐 게임
 
-대부분의 UI, CSS, 게임 로직이 `index.html` 안에 들어 있습니다. (이전의 `js/*.js`, `css/style.css`는 사용되지 않아 삭제했습니다.)
+화면 마크업은 `index.html`, 스타일은 `css/app.css`, 로직은 `js/`(공통)와 `js/games/`(게임별)에 있습니다. 자세한 구조는 `PROJECT_CONTEXT.md`를 보세요.

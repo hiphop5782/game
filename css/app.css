@@ -1,0 +1,1244 @@
+/* 
+  디자인 가이드라인 반영 사항
+  - 파스텔 톤의 화사한 배경색과 버튼 색상
+  - 둥글고 큰(UI) 컴포넌트
+  - 큼직한 텍스트
+*/
+:root {
+    /* 파스텔 톤 색상표 */
+    --primary-color: #FFB7B2; /* 파스텔 핑크/레드 (메인 포인트) */
+    --secondary-color: #A1C4FD; /* 파스텔 블루 (배경 무늬용) */
+    --accent-color: #FFDAC1; /* 파스텔 살구색 */
+    --bg-color: #FDFBFB; /* 아주 밝은 배경 */
+    --text-color: #4A4A4A; /* 먹색(너무 진하지 않은 검정) */
+    --card-bg: #FFFFFF;
+    
+    --btn-green: #A8E6CF; /* 파스텔 그린 (정답) */
+    --btn-green-hover: #8FDFBE;
+    --btn-yellow: #FFF1AA; /* 파스텔 옐로우 (힌트) */
+    --btn-yellow-hover: #FFE681;
+    --btn-red: #FFABAB; /* 파스텔 레드 (오답) */
+    
+    /* 그림자 및 모서리 둥글기 (크고 둥글게) */
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 15px rgba(0,0,0,0.1);
+    --shadow-lg: 0 15px 25px rgba(0,0,0,0.15);
+    --radius-lg: 32px;
+    --radius-md: 24px;
+    --radius-sm: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Fredoka', 'Malgun Gothic', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    /* 아이들이 좋아할 만한 귀엽고 은은한 도트 배경 패턴 */
+    background-image: radial-gradient(var(--secondary-color) 3px, transparent 3px);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+    background-attachment: fixed;
+}
+
+.app-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 싱글 페이지 애플리케이션 화면 전환 뷰 */
+.view {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+}
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* [Home View] 메인 페이지 디자인 */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+header h1 {
+    font-size: 3.5rem; /* 글씨 큼직하게 */
+    color: #FF9A9E; /* 진한 파스텔 핑크 */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+    margin-bottom: 10px;
+}
+header p {
+    font-size: 1.8rem;
+    color: #777;
+}
+
+.game-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+/* 게임 선택 카드 (크고 둥글게) */
+.game-card {
+    background: var(--card-bg);
+    border: 4px solid var(--accent-color);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 320px;
+    text-decoration: none;
+}
+
+.game-card:hover {  /* 인터랙션 (호버 애니메이션) */
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: var(--shadow-lg);
+    border-color: #FF9A9E;
+}
+
+.card-icon-wrap {
+    width: 100%;
+    height: 180px;
+    background: #FFF9F9;
+    border-radius: var(--radius-md);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 100px; /* 이모지 아이콘 적용 */
+}
+
+.game-card h2 {
+    font-size: 2.2rem;
+    color: #FF9A9E;
+}
+
+/* [User Profiles & Records] 로컬 프로필/기록 */
+.profile-panel {
+    background: #FFFFFF;
+    border: 4px solid #BDE0FE;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    margin: 0 auto 32px;
+    max-width: 760px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+}
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #34495E;
+}
+.profile-field input,
+.profile-field select {
+    border: 3px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    background: #F7FBFF;
+    color: #34495E;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    min-width: 150px;
+    padding: 10px 12px;
+}
+.profile-chip {
+    background: #FFF1AA;
+    border: 3px solid #FFE681;
+    border-radius: var(--radius-md);
+    color: #8A5A00;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 10px 16px;
+}
+.record-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+.record-summary-card {
+    background: #F7FBFF;
+    border: 3px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+}
+.record-summary-card strong {
+    display: block;
+    color: #FF9A9E;
+    font-size: 2rem;
+    margin-top: 6px;
+}
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+.record-item {
+    background: #FFFFFF;
+    border: 3px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #34495E;
+}
+.record-empty {
+    color: #777;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* [Game Views Shared] 게임 화면 공통 적용 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: white;
+    padding: 20px 25px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-back {
+    background: #F0F4F8;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s, background 0.2s;
+}
+.btn-back:hover {
+    transform: translateX(-5px);
+    background: #E2E8F0;
+}
+
+.score-board {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #FF9A9E;
+    background: #FFF0F0;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+}
+
+.game-content {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.question-text {
+    font-size: 2.5rem;
+    margin-bottom: 35px;
+    text-align: center;
+    color: #34495E;
+}
+
+/* 게임 본문 2단 배치 (가로 스크롤 방지 및 너비 활용) */
+.game-main-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start; /* 힌트 팝업 시 왼쪽 버튼이 아래로 밀리는 현상 방지 */
+    width: 100%;
+    gap: 40px;
+    min-height: 320px; /* 힌트 영역만큼 미리 공간 확보 */
+}
+
+.game-left-col, .game-right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+/* 객관식 보기 격자 형태 */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+/* 4지선다 버튼 */
+.btn-option {
+    background: #F8FAFC;
+    border: 4px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    padding: 25px 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    white-space: nowrap; /* 글자 줄바꿈 방지 */
+    word-break: keep-all; /* 단어 끊김 방지 */
+    box-shadow: 0 4px 0 #E2E8F0; /* 누르는 입체감 표현 */
+}
+
+.btn-option:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #E2E8F0;
+}
+
+.btn-option:hover {
+    background: #F1F5F9;
+    transform: translateY(-2px);
+    border-color: #CBD5E1;
+}
+/* 정답 시 효과 */
+.btn-option.correct {
+    background: var(--btn-green);
+    border-color: #8FDFBE;
+    color: #2D3748;
+    box-shadow: 0 4px 0 #8FDFBE;
+    animation: bounceCorrect 0.6s;
+}
+/* 오답 시 효과 */
+.btn-option.wrong {
+    background: var(--btn-red);
+    border-color: #FFA0A0;
+    color: #2D3748;
+    box-shadow: 0 4px 0 #FFA0A0;
+    animation: shakeWrong 0.5s;
+    opacity: 0.8;
+}
+
+@keyframes bounceCorrect {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 
+    40% {transform: translateY(-20px);} 
+    60% {transform: translateY(-10px);} 
+}
+
+@keyframes shakeWrong {
+    0% {transform: translateX(0);}
+    25% {transform: translateX(-15px);}
+    50% {transform: translateX(15px);}
+    75% {transform: translateX(-15px);}
+    100% {transform: translateX(0);}
+}
+
+/* 기능 버튼들 (힌트, 다음 문제) */
+.action-buttons {
+    margin-top: 35px;
+    display: flex;
+    gap: 20px;
+}
+.btn-action {
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 20px 40px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    transition: all 0.1s;
+    color: #333;
+}
+.btn-action:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
+.btn-yellow {
+    background: var(--btn-yellow);
+}
+.btn-green {
+    background: var(--btn-green);
+}
+.hidden {
+    display: none !important;
+}
+
+/* 텍스트 피드백 ("정답이에요!", "다시 해볼까?" 등) */
+.feedback-text {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-top: 25px;
+    min-height: 45px;
+    text-align: center;
+}
+.feedback-text.success { color: #27AE60; }
+.feedback-text.error { color: #E74C3C; }
+
+/* [Game 1] 국기 맞추기 게임 디자인 요소 */
+.flag-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.flag-container {
+    width: 360px;
+    height: 240px;
+    border: 6px solid #CBD5E1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    background: #EEE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flag-container .fi {
+    font-size: 360px; /* 국기를 아주 크게 */
+    line-height: 1;
+}
+
+.hint-section {
+    background: #FFFDF0;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 3px dashed #F1C40F;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+#hint-image {
+    max-width: 100%;
+    max-height: 200px; /* 이미지가 너무 커서 레이아웃을 해치는 것 방지 */
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    margin-bottom: 15px;
+}
+.hint-section p {
+    font-size: 1.6rem;
+    color: #555;
+    font-weight: 700;
+}
+
+/* [Game 2] 아날로그 시계 게임 디자인 요소 */
+.clock-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.clock-container {
+    display: flex;
+    justify-content: center;
+}
+
+.analog-clock {
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 28px solid var(--secondary-color); /* 파스텔 블루 테두리 */
+    background: white;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.05), 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: #FF9A9E; /* 파스텔 레드 코어 */
+    border-radius: 50%;
+    z-index: 10;
+}
+
+/* 시계 바늘 공통 속성 */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 10px;
+}
+/* 시침 */
+.hour-hand {
+    width: 24px;
+    height: 150px;
+    background: #FF9A9E; /* 시침은 짧고 굵은 파스텔 레드 */
+    margin-left: -12px;
+    z-index: 8;
+    border-radius: 20px;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+/* 분침 */
+.min-hand {
+    width: 16px;
+    height: 230px;
+    background: #A1C4FD; /* 분침은 길고 파스텔 블루 */
+    margin-left: -8px;
+    z-index: 7;
+    border-radius: 20px;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 시계 숫자판 설계 (가독성을 위해 연하게 배치) */
+.number {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    display: none; /* 기본 숨김 (문제 모드) */
+    z-index: 15; /* 바늘(7, 8) 위로 올라오도록 설정 */
+}
+
+.num-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 15px; /* 테두리와 여백 */
+}
+
+.hour-text {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #FF9A9E; /* 핑크색으로 시침과 색상 통일 */
+    line-height: 1;
+}
+
+.minute-text {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #A1C4FD; /* 파란색 분 단위 (분침과 통일) */
+    margin-top: -4px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 12px;
+    padding: 0 10px;
+}
+
+.analog-clock.show-numbers .number {
+    display: block; /* 힌트보기 시 노출 */
+}
+
+/* 숫자들을 둥글게 원형으로 배치하기 위한 CSS Rotate */
+.number-1 { transform: rotate(30deg); }   .number-1 .num-wrapper { transform: rotate(-30deg); }
+.number-2 { transform: rotate(60deg); }   .number-2 .num-wrapper { transform: rotate(-60deg); }
+.number-3 { transform: rotate(90deg); }   .number-3 .num-wrapper { transform: rotate(-90deg); }
+.number-4 { transform: rotate(120deg); }  .number-4 .num-wrapper { transform: rotate(-120deg); }
+.number-5 { transform: rotate(150deg); }  .number-5 .num-wrapper { transform: rotate(-150deg); }
+.number-6 { transform: rotate(180deg); }  .number-6 .num-wrapper { transform: rotate(-180deg); }
+.number-7 { transform: rotate(210deg); }  .number-7 .num-wrapper { transform: rotate(-210deg); }
+.number-8 { transform: rotate(240deg); }  .number-8 .num-wrapper { transform: rotate(-240deg); }
+.number-9 { transform: rotate(270deg); }  .number-9 .num-wrapper { transform: rotate(-270deg); }
+.number-10 { transform: rotate(300deg); } .number-10 .num-wrapper { transform: rotate(-300deg); }
+.number-11 { transform: rotate(330deg); } .number-11 .num-wrapper { transform: rotate(-330deg); }
+.number-12 { transform: rotate(360deg); } .number-12 .num-wrapper { transform: rotate(-360deg); }
+
+/* [Game 4] 숫자 추리 게임 디자인 요소 */
+.sequence-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+.number-card {
+    width: 80px;
+    height: 100px;
+    background: #FFF9F9;
+    border: 4px solid #FFDAC1;
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #FF9A9E;
+    box-shadow: var(--shadow-sm);
+}
+.number-card.question-mark {
+    background: #FFF1AA;
+    border-color: #F1C40F;
+    color: #E67E22;
+    animation: pulseQuestion 1.5s infinite;
+}
+
+@keyframes pulseQuestion {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* [Game 5 & 6] 3x3 표 (스도쿠 & 마방진) 공통 디자인 */
+.grid-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+.grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background: #FFF;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 4px solid #A1C4FD;
+}
+.grid-cell {
+    width: 80px;
+    height: 80px;
+    background: #F8FAFC;
+    border: 3px solid #E2E8F0;
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #4A4A4A;
+}
+.grid-cell.missing-a {
+    background: #FFE4E1;
+    border-color: #FFB7B2;
+    color: #E74C3C;
+    animation: pulseQuestion 1.5s infinite;
+}
+.grid-cell.missing-b {
+    background: #E0F7FA;
+    border-color: #A1C4FD;
+    color: #2980B9;
+    animation: pulseQuestion 1.5s infinite 0.5s;
+}
+.grid-cell.missing-single {
+    background: #FFF1AA;
+    border-color: #F1C40F;
+    color: #E67E22;
+    animation: pulseQuestion 1.5s infinite;
+}
+
+/* [Maze Game] 랜덤 미로찾기 프로토타입 */
+.maze-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+.maze-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+.maze-stat {
+    background: #F0F7FF;
+    border: 3px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    padding: 10px 18px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #2C5D85;
+}
+.maze-difficulty-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+.maze-difficulty-btn {
+    border: 3px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    background: #FFFFFF;
+    color: #2C5D85;
+    padding: 10px 18px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+.maze-difficulty-btn:hover {
+    transform: translateY(-2px);
+    background: #F0F7FF;
+}
+.maze-difficulty-btn.active {
+    background: #A8E6CF;
+    border-color: #6BCB77;
+    color: #245C3C;
+}
+.maze-board {
+    --maze-size: min(72vw, 520px);
+    display: grid;
+    width: var(--maze-size);
+    height: var(--maze-size);
+    background: #A1C4FD;
+    border: 8px solid #4A90E2;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    touch-action: none;
+}
+.maze-cell {
+    position: relative;
+    background: #FFFDF7;
+}
+.maze-cell.wall {
+    background: #4A90E2;
+}
+.maze-cell.start {
+    background: #D8F8E7;
+}
+.maze-cell.exit {
+    background: #FFE7A8;
+}
+.maze-cell.entrance {
+    background: #BDF7D5;
+    box-shadow: inset 8px 0 0 #6BCB77;
+}
+.maze-cell.exit-gate {
+    background: #FFD36E;
+    box-shadow: inset -8px 0 0 #FF9F1C;
+}
+.maze-cell.hint {
+    background: #FFF1AA;
+}
+.maze-cell.visited::after {
+    content: "";
+    position: absolute;
+    inset: 28%;
+    border-radius: 50%;
+    background: rgba(161, 196, 253, 0.55);
+}
+.maze-cell.player .maze-player-character {
+    position: absolute;
+    inset: 12%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FF6B6B;
+    border: 3px solid #C83D3D;
+    border-radius: 24%;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.16);
+    color: white;
+    font-size: clamp(0.7rem, 2.7vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1;
+    z-index: 2;
+}
+.maze-cell.player .maze-player-character::before,
+.maze-cell.player .maze-player-character::after {
+    content: "";
+    position: absolute;
+    top: 30%;
+    width: 16%;
+    height: 16%;
+    background: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+.maze-cell.player .maze-player-character::before {
+    left: 26%;
+}
+.maze-cell.player .maze-player-character::after {
+    right: 26%;
+}
+.maze-player-number {
+    transform: translateY(22%);
+    text-shadow: 0 2px 0 rgba(0,0,0,0.18);
+}
+.maze-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.maze-move-btn {
+    width: 72px;
+    height: 62px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: #F0F4F8;
+    color: #34495E;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+}
+.maze-move-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+.maze-feedback {
+    min-height: 40px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: #2C5D85;
+}
+
+/* [Photo Puzzle Game] 사진 조각 맞추기 */
+.photo-puzzle-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+}
+.photo-puzzle-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 14px;
+    width: 100%;
+}
+.photo-puzzle-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #34495E;
+}
+.photo-puzzle-field input {
+    min-width: 110px;
+    border: 3px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    background: #FFFFFF;
+    padding: 10px 12px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: 700;
+    color: #34495E;
+}
+.photo-puzzle-stage {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr);
+    gap: 22px;
+    width: 100%;
+    align-items: start;
+}
+.photo-puzzle-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+.photo-puzzle-area h3 {
+    font-size: 1.4rem;
+    color: #34495E;
+}
+.photo-puzzle-board,
+.photo-puzzle-tray {
+    --puzzle-size: min(42vw, 420px);
+    display: grid;
+    width: var(--puzzle-size);
+    min-height: var(--puzzle-size);
+    border-radius: var(--radius-md);
+    background: #F7FBFF;
+    border: 5px solid #BDE0FE;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+.photo-puzzle-board {
+    height: var(--puzzle-size);
+}
+.photo-puzzle-tray {
+    align-content: start;
+    gap: 4px;
+    padding: 8px;
+    overflow: visible;
+}
+.photo-puzzle-slot {
+    position: relative;
+    background:
+        linear-gradient(45deg, rgba(189,224,254,0.25) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(189,224,254,0.25) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(189,224,254,0.25) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(189,224,254,0.25) 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
+    border: 1px dashed rgba(74, 144, 226, 0.35);
+}
+.photo-puzzle-piece {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-repeat: no-repeat;
+    border: 2px solid #FFFFFF;
+    cursor: grab;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    touch-action: none;
+}
+.photo-puzzle-slot > .photo-puzzle-piece {
+    height: 100%;
+    aspect-ratio: auto;
+}
+.photo-puzzle-piece:active {
+    cursor: grabbing;
+}
+.photo-puzzle-piece.selected {
+    outline: 4px solid #FF9A9E;
+    outline-offset: -4px;
+    transform: scale(0.96);
+}
+.photo-puzzle-piece.locked {
+    cursor: default;
+    box-shadow: inset 0 0 0 3px rgba(46, 204, 113, 0.75);
+}
+.photo-puzzle-feedback {
+    min-height: 36px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-align: center;
+    color: #2C5D85;
+}
+.photo-puzzle-video-wrap {
+    width: min(86vw, 560px);
+    background: #F7FBFF;
+    border: 5px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-md);
+}
+.photo-puzzle-video-wrap video {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: #111;
+}
+
+/* 반응형 (세로 화면 대응) */
+@media screen and (max-width: 768px) {
+    .game-main-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+@media screen and (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    .analog-clock {
+        width: 240px; height: 240px;
+    }
+    .hour-hand { height: 60px; }
+    .min-hand { height: 90px; }
+    .maze-board {
+        --maze-size: min(88vw, 420px);
+        border-width: 6px;
+    }
+    .maze-controls {
+        grid-template-columns: repeat(3, 64px);
+    }
+    .maze-move-btn {
+        width: 64px;
+        height: 56px;
+        font-size: 1.7rem;
+    }
+    .photo-puzzle-stage {
+        grid-template-columns: 1fr;
+    }
+    .photo-puzzle-board,
+    .photo-puzzle-tray {
+        --puzzle-size: min(86vw, 420px);
+    }
+}
+
+/* =========================================================
+   [공통 엔진 UI] 생각 나무, 오늘의 미션, 레벨 배지, 토스트, 별 효과
+   ========================================================= */
+.btn-gray {
+    background: #E2E8F0;
+}
+
+.growth-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+.tree-card,
+.mission-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 24px;
+}
+.tree-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.tree-emoji {
+    font-size: 5rem;
+    line-height: 1;
+    animation: tree-bob 3s ease-in-out infinite;
+}
+@keyframes tree-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.tree-info {
+    flex: 1;
+    min-width: 0;
+}
+.tree-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.tree-stars {
+    color: #E6A700;
+}
+.tree-bar {
+    height: 18px;
+    background: #F0F4F8;
+    border-radius: 999px;
+    margin: 12px 0 8px;
+    overflow: hidden;
+}
+.tree-bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--btn-green), #7ED6A8);
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+.tree-next {
+    font-size: 1.1rem;
+    color: #7A869A;
+}
+.mission-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+.mission-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.mission {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: #FFF8E1;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.mission.done {
+    background: #E8F8F0;
+    color: #3C8D68;
+}
+.mission-count {
+    font-weight: 700;
+    white-space: nowrap;
+}
+.mission-done-note {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #3C8D68;
+}
+
+.level-badge {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #5B6CC2;
+    background: #EEF1FF;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+}
+.score-board {
+    position: relative;
+}
+.float-star {
+    position: absolute;
+    right: 10px;
+    top: -6px;
+    font-size: 1.5rem;
+    color: #E6A700;
+    pointer-events: none;
+    animation: float-star 1.1s ease-out forwards;
+}
+@keyframes float-star {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-50px) scale(1.4); }
+}
+
+#toast-box {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    width: min(92vw, 640px);
+    pointer-events: none;
+}
+.toast {
+    background: #4A4A4A;
+    color: white;
+    padding: 14px 22px;
+    border-radius: var(--radius-md);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    animation: toast-in 0.3s ease-out;
+    transition: opacity 0.4s, transform 0.4s;
+}
+.toast-big {
+    background: linear-gradient(135deg, #FF9A9E, #FAD0C4);
+    color: #4A2A2A;
+    font-size: 1.6rem;
+    padding: 18px 26px;
+}
+.toast-out {
+    opacity: 0;
+    transform: translateY(10px);
+}
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: none; }
+}
+
+@media screen and (max-width: 768px) {
+    .growth-panel {
+        grid-template-columns: 1fr;
+    }
+    .game-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .level-badge {
+        order: 3;
+        width: 100%;
+        font-size: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tree-emoji,
+    .float-star,
+    .toast {
+        animation: none;
+    }
+}
+
+/* [기록 화면] 게임별 레벨, 백업 */
+.record-subtitle {
+    width: 100%;
+    text-align: left;
+    font-size: 1.4rem;
+    margin: 24px 0 10px;
+}
+.record-levels {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+}
+.record-level {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background: #EEF1FF;
+    color: #3F4C9A;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 1.1rem;
+}
+.backup-panel {
+    width: 100%;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #E2E8F0;
+}
+.storage-note {
+    font-size: 1.1rem;
+    color: #7A869A;
+    margin-bottom: 14px;
+}
+.backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+.backup-actions .btn-action {
+    font-size: 1.3rem;
+    padding: 14px 26px;
+}
+.backup-import {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+.backup-import input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+.backup-import:focus-within {
+    outline: 3px solid #5B6CC2;
+    outline-offset: 3px;
+}

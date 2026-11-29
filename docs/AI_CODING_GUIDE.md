@@ -1,5 +1,7 @@
 # AI 작업 가이드
 
+> **2026-11-29 구조 변경**: 스타일과 스크립트는 이제 `css/app.css`, `js/*.js`, `js/games/*.js`로 분리되어 있습니다. 최신 파일 구조와 새 게임 추가 방법은 `docs/PROJECT_CONTEXT.md`를 기준으로 보세요. 아래 내용 중 "`index.html` 내부"라는 표현은 해당 JS/CSS 파일로 읽으면 됩니다.
+
 이 문서는 다음 AI/Codex가 프로젝트를 이어 작업할 때 참고하는 가이드입니다.
 
 ## 기본 원칙
@@ -25,7 +27,7 @@
 스크립트 문법 검사 예시:
 
 ```powershell
-node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]); for (const s of scripts) new Function(s); console.log('script parse ok:', scripts.length);"
+node -e "const fs=require('fs');const files=['js/data.js','js/records.js','js/engine.js',...fs.readdirSync('js/games').map(f=>'js/games/'+f),'js/app.js'];new Function(files.map(f=>fs.readFileSync(f,'utf8')).join('\n'));console.log('script parse ok:', files.length);"
 ```
 
 ### UI 톤
@@ -73,7 +75,7 @@ node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');
 
 ## 알려진 기술 부채
 
-- `index.html`이 매우 큽니다.
+- 화면 마크업은 `index.html`, 로직은 `js/`, 스타일은 `css/app.css`에 있습니다.
 - CSS와 JS가 파일별로 분리되어 있지 않습니다.
 - 사진/동영상 퍼즐은 모바일에서 `조각 선택 -> 칸 터치` 방식을 지원합니다. 더 자연스러운 실제 드래그는 Pointer Events 기반으로 추가 개선할 수 있습니다.
 - 동영상 퍼즐은 첫 프레임을 캔버스로 캡처합니다. 일부 오래된 모바일 브라우저나 특이한 코덱에서는 첫 프레임 캡처가 실패할 수 있습니다.
