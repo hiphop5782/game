@@ -77,4 +77,4 @@ node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');
 - CSS와 JS가 파일별로 분리되어 있지 않습니다.
 - 사진/동영상 퍼즐은 모바일에서 `조각 선택 -> 칸 터치` 방식을 지원합니다. 더 자연스러운 실제 드래그는 Pointer Events 기반으로 추가 개선할 수 있습니다.
 - 동영상 퍼즐은 첫 프레임을 캔버스로 캡처합니다. 일부 오래된 모바일 브라우저나 특이한 코덱에서는 첫 프레임 캡처가 실패할 수 있습니다.
-- 기존 일부 파일(`css/style.css`, `js/*.js`)과 `index.html` 내부 구현 사이에 역할 중복이 있습니다.
+- 배열 섞기는 반드시 공통 `shuffle()`(Fisher-Yates)을 사용합니다. `sort(() => Math.random() - 0.5)`는 치우친 결과를 내므로 쓰지 않습니다.

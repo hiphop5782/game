@@ -1,0 +1,14 @@
+# OS / editor
+Thumbs.db
+.DS_Store
+Desktop.ini
+.vscode/
+.idea/
+
+# Node (future tooling)
+node_modules/
+
+# Scratch / test images
+test_*.jpg
+scratch_*
+*.tmp

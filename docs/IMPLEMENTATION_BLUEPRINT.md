@@ -16,7 +16,7 @@
 - `const mazeGame = { ... }`
 - `const photoPuzzleGame = { ... }`
 
-기존 `css/style.css`, `js/app.js`, `js/flag-game.js`, `js/clock-game.js`도 존재하지만, 현재 사용자가 확인하는 최신 결과는 `index.html` 내부 구현 기준입니다.
+구현은 모두 `index.html` 내부에 있습니다. (이전의 `css/style.css`, `js/*.js`는 삭제됨)
 
 ## 앱 라우터 구조
 
