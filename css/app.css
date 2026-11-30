@@ -1164,13 +1164,7 @@ header p {
         grid-template-columns: 1fr;
     }
     .game-header {
-        flex-wrap: wrap;
         gap: 10px;
-    }
-    .level-badge {
-        order: 3;
-        width: 100%;
-        font-size: 1.1rem;
     }
 }
 

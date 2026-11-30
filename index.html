@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
     
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/brain-games.css">
+    <link rel="stylesheet" href="css/fit.css">
 </head>
 <body>
     <div id="app" class="app-container">
@@ -86,6 +88,22 @@
                     <div class="card-icon-wrap">🖼️</div>
                     <h2>사진 퍼즐</h2>
                 </button>
+                <button class="game-card game-card-new" onclick="app.startGame('numberLine')">
+                    <div class="card-icon-wrap">🐸</div>
+                    <h2>수직선 점프</h2>
+                </button>
+                <button class="game-card game-card-new" onclick="app.startGame('hangul')">
+                    <div class="card-icon-wrap">🔤</div>
+                    <h2>한글 소리 블록</h2>
+                </button>
+                <button class="game-card game-card-new" onclick="app.startGame('rotate')">
+                    <div class="card-icon-wrap">🔷</div>
+                    <h2>도형 돌리기</h2>
+                </button>
+                <button class="game-card game-card-new" onclick="app.startGame('opposite')">
+                    <div class="card-icon-wrap">🌗</div>
+                    <h2>반대로 눌러요</h2>
+                </button>
             </div>
         </section>
 
@@ -120,12 +138,12 @@
         <!-- ==============================
              [국기 게임 화면] View 컴포넌트 
              ============================== -->
-        <section id="flag-view" class="view">
+        <section id="flag-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
                 <div class="score-board">점수: <span id="flag-score">0</span> / <span id="flag-total">0</span></div>
             </header>
-            <div class="game-content">
+            <div class="game-content quiz-layout">
                 <h2 class="question-text">이 국기는 어느 나라일까요?</h2>
                 
                 <!-- 국기 중앙 크게 표시 -->
@@ -166,12 +184,12 @@
         <!-- ==============================
              [동물 맞추기 게임 화면] View 컴포넌트 
              ============================== -->
-        <section id="animal-view" class="view">
+        <section id="animal-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
                 <div class="score-board">점수: <span id="animal-score">0</span> / <span id="animal-total">0</span></div>
             </header>
-            <div class="game-content">
+            <div class="game-content quiz-layout">
                 <h2 class="question-text">이 동물의 영어 이름은 무엇일까요?</h2>
                 
                 <!-- 동물 사진 중앙 표시 -->
@@ -214,7 +232,7 @@
         <!-- ==============================
              [시계 게임 화면] View 컴포넌트 
              ============================== -->
-        <section id="clock-view" class="view">
+        <section id="clock-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
                 <div class="score-board">점수: <span id="clock-score">0</span> / <span id="clock-total">0</span></div>
@@ -269,7 +287,7 @@
         <!-- ==============================
              [미로찾기 게임 화면] View 컴포넌트
              ============================== -->
-        <section id="maze-view" class="view">
+        <section id="maze-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🏠 처음으로</button>
                 <div class="score-board">탈출: <span id="maze-score">0</span>번</div>
@@ -318,7 +336,7 @@
         <!-- ==============================
              [사진 퍼즐 게임 화면] View 컴포넌트
              ============================== -->
-        <section id="photo-puzzle-view" class="view">
+        <section id="photo-puzzle-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🏠 처음으로</button>
                 <div class="score-board">맞춘 조각: <span id="photo-puzzle-score">0</span></div>
@@ -366,12 +384,12 @@
         <!-- ==============================
              [숫자 패턴 맞추기 게임 화면] View 컴포넌트 
              ============================== -->
-        <section id="sequence-view" class="view">
+        <section id="sequence-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
                 <div class="score-board">점수: <span id="sequence-score">0</span> / <span id="sequence-total">0</span></div>
             </header>
-            <div class="game-content">
+            <div class="game-content quiz-layout">
                 <h2 class="question-text">다음에 올 숫자는 무엇일까요?</h2>
                 
                 <div class="sequence-wrapper" id="sequence-display">
@@ -409,12 +427,12 @@
         <!-- ==============================
              [미니 스도쿠 게임 화면] View 컴포넌트 
              ============================== -->
-        <section id="sudoku-view" class="view">
+        <section id="sudoku-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
                 <div class="score-board">점수: <span id="sudoku-score">0</span> / <span id="sudoku-total">0</span></div>
             </header>
-            <div class="game-content">
+            <div class="game-content quiz-layout">
                 <h2 class="question-text">빈칸 A, B에 들어갈 과일은 무엇일까요?</h2>
                 
                 <div class="grid-wrapper">
@@ -451,12 +469,12 @@
         <!-- ==============================
              [마법의 숫자 게임 화면] View 컴포넌트 
              ============================== -->
-        <section id="magic-view" class="view">
+        <section id="magic-view" class="view game-view">
             <header class="game-header">
                 <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
                 <div class="score-board">점수: <span id="magic-score">0</span> / <span id="magic-total">0</span></div>
             </header>
-            <div class="game-content">
+            <div class="game-content quiz-layout">
                 <h2 class="question-text">물음표(?)에 들어갈 숫자는 무엇일까요?</h2>
                 
                 <div class="grid-wrapper">
@@ -491,6 +509,119 @@
                 <div id="magic-feedback" class="feedback-text"></div>
             </div>
         </section>
+
+        <!-- ==============================
+             [수직선 점프] 수 감각: 숫자의 위치를 수직선에서 찾기
+             ============================== -->
+        <section id="numline-view" class="view game-view">
+            <header class="game-header">
+                <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
+                <div class="score-board">점수: <span id="numline-score">0</span> / <span id="numline-total">0</span></div>
+            </header>
+            <div class="game-content numline-layout">
+                <h2 class="question-text"><span id="numline-target" class="numline-target">5</span><span id="numline-josa">는</span> 어디에 있을까요? 선을 눌러 개구리를 점프시켜요!</h2>
+                <svg id="numline-svg" class="numline-svg" viewBox="0 0 1000 200" role="img" aria-label="수직선. 숫자가 있을 자리를 누르세요."></svg>
+                <div class="action-buttons">
+                    <button id="btn-numline-hint" class="btn-action btn-yellow" onclick="numberLineGame.toggleHint()">💡 힌트 보기</button>
+                    <button id="btn-next-numline" class="btn-action btn-green hidden" onclick="numberLineGame.nextQuestion()">다음 문제 ➡️</button>
+                </div>
+                <div id="numline-hint-section" class="hint-section hidden">
+                    <p></p>
+                </div>
+                <div id="numline-feedback" class="feedback-text"></div>
+            </div>
+        </section>
+
+        <!-- ==============================
+             [한글 소리 블록] 음운 인식: 소리 합치기·나누기
+             ============================== -->
+        <section id="hangul-view" class="view game-view">
+            <header class="game-header">
+                <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
+                <div class="score-board">점수: <span id="hangul-score">0</span> / <span id="hangul-total">0</span></div>
+            </header>
+            <div class="game-content quiz-layout">
+                <h2 id="hangul-title" class="question-text">두 소리를 합치면 어떤 글자가 될까요?</h2>
+                <div id="hangul-stage" class="hangul-stage"></div>
+                <div class="game-main-row">
+                    <div class="game-left-col">
+                        <div class="options-grid" id="hangul-options"></div>
+                        <div class="action-buttons">
+                            <button id="btn-hangul-hint" class="btn-action btn-yellow" onclick="hangulGame.toggleHint()">💡 힌트 보기</button>
+                            <button id="btn-next-hangul" class="btn-action btn-green hidden" onclick="hangulGame.nextQuestion()">다음 문제 ➡️</button>
+                        </div>
+                    </div>
+                    <div class="game-right-col">
+                        <div id="hangul-hint-section" class="hint-section hidden">
+                            <h3>✨ 소리 힌트</h3>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="hangul-feedback" class="feedback-text"></div>
+            </div>
+        </section>
+
+        <!-- ==============================
+             [도형 돌리기] 공간 능력: 머릿속으로 돌려 보기
+             ============================== -->
+        <section id="rotate-view" class="view game-view">
+            <header class="game-header">
+                <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
+                <div class="score-board">점수: <span id="rotate-score">0</span> / <span id="rotate-total">0</span></div>
+            </header>
+            <div class="game-content quiz-layout">
+                <h2 class="question-text">왼쪽 블록을 돌리면 어떤 블록과 똑같아질까요?</h2>
+                <div class="rotate-stage">
+                    <div id="rotate-target" class="rotate-target"></div>
+                    <p class="rotate-note">뒤집으면 안 돼요, 돌리기만!</p>
+                </div>
+                <div class="game-main-row">
+                    <div class="game-left-col">
+                        <div class="options-grid" id="rotate-options"></div>
+                        <div class="action-buttons">
+                            <button id="btn-rotate-hint" class="btn-action btn-yellow" onclick="rotateGame.toggleHint()">💡 힌트 보기</button>
+                            <button id="btn-next-rotate" class="btn-action btn-green hidden" onclick="rotateGame.nextQuestion()">다음 문제 ➡️</button>
+                        </div>
+                    </div>
+                    <div class="game-right-col">
+                        <div id="rotate-hint-section" class="hint-section hidden">
+                            <h3>✨ 돌리기 힌트</h3>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="rotate-feedback" class="feedback-text"></div>
+            </div>
+        </section>
+
+        <!-- ==============================
+             [반대로 눌러요] 실행 기능: 참기와 규칙 바꾸기
+             ============================== -->
+        <section id="opposite-view" class="view game-view">
+            <header class="game-header">
+                <button class="btn-back" onclick="app.goHome()">🔙 홈으로</button>
+                <div class="score-board">통과: <span id="opposite-score">0</span> / <span id="opposite-total">0</span>판</div>
+            </header>
+            <div class="game-content opposite-layout">
+                <h2 id="opposite-rule" class="question-text">☀️ 해가 나오면 🌙 밤, 🌙 달이 나오면 ☀️ 낮을 눌러요!</h2>
+                <div id="opposite-card" class="opposite-card" aria-live="polite">🌗</div>
+                <div id="opposite-progress" class="opposite-progress"></div>
+                <div id="opposite-buttons" class="opposite-buttons hidden">
+                    <button class="opposite-btn opposite-day" onclick="oppositeGame.press('day')">☀️ 낮</button>
+                    <button class="opposite-btn opposite-night" onclick="oppositeGame.press('night')">🌙 밤</button>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-opposite-start" class="btn-action btn-green" onclick="oppositeGame.startRound()">▶️ 시작!</button>
+                    <button id="btn-opposite-hint" class="btn-action btn-yellow" onclick="oppositeGame.toggleHint()">💡 힌트 보기</button>
+                    <button id="btn-next-opposite" class="btn-action btn-green hidden" onclick="oppositeGame.nextQuestion()">한 판 더 ➡️</button>
+                </div>
+                <div id="opposite-hint-section" class="hint-section hidden">
+                    <p></p>
+                </div>
+                <div id="opposite-feedback" class="feedback-text"></div>
+            </div>
+        </section>
     </div>
 
     <!-- ==============================
@@ -499,6 +630,7 @@
     <script src="js/data.js"></script>
     <script src="js/records.js"></script>
     <script src="js/engine.js"></script>
+    <script src="js/quiz-kit.js"></script>
     <script src="js/games/maze.js"></script>
     <script src="js/games/photo-puzzle.js"></script>
     <script src="js/games/flag.js"></script>
@@ -507,6 +639,10 @@
     <script src="js/games/sequence.js"></script>
     <script src="js/games/sudoku.js"></script>
     <script src="js/games/magic.js"></script>
+    <script src="js/games/number-line.js"></script>
+    <script src="js/games/hangul.js"></script>
+    <script src="js/games/rotate.js"></script>
+    <script src="js/games/opposite.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

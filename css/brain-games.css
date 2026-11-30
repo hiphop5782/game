@@ -1,0 +1,281 @@
+/* =========================================================
+   [두뇌 발달 게임] 수직선 점프, 한글 소리 블록, 도형 돌리기, 반대로 눌러요
+   크기는 화면 높이(vh)에 맞춰 줄었다 늘었다 합니다. (fit.css와 같은 원칙)
+   ========================================================= */
+
+/* 홈 카드: 새 게임 표시 */
+.game-card-new {
+    position: relative;
+}
+.game-card-new::after {
+    content: "NEW";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #FF9A9E;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ---------- 수직선 점프 ---------- */
+.numline-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.numline-target {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 0.3em;
+    margin-right: 0.2em;
+    background: #FFF1AA;
+    border: 3px solid #F1C40F;
+    border-radius: 14px;
+    color: #E67E22;
+    font-size: 1.3em;
+}
+.numline-svg {
+    width: 100%;
+    max-width: 1000px;
+    max-height: 34vh;
+    height: auto;
+    touch-action: none;
+    cursor: pointer;
+    user-select: none;
+    margin: var(--fit-gap, 16px) 0;
+}
+.numline-axis {
+    stroke: #4A90E2;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+.numline-tick {
+    stroke: #4A90E2;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+.numline-label {
+    font-size: 40px;
+    font-weight: 700;
+    fill: #34495E;
+    text-anchor: middle;
+}
+.numline-frog,
+.numline-answer {
+    font-size: 58px;
+    text-anchor: middle;
+    transition: x 0.35s ease;
+}
+.numline-frog {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+.numline-frog.jump {
+    animation: frog-jump 0.45s ease-out;
+}
+@keyframes frog-jump {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(-40%); }
+    100% { transform: translateY(0); }
+}
+.numline-hint line {
+    stroke: #F1C40F;
+    stroke-width: 6;
+}
+.numline-hint text {
+    font-size: 36px;
+    font-weight: 700;
+    fill: #E67E22;
+    text-anchor: middle;
+}
+
+/* ---------- 한글 소리 블록 ---------- */
+.hangul-stage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(6px, 1.4vh, 16px);
+}
+.hangul-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    padding: 0.1em 0.25em;
+    font-size: clamp(2.2rem, 9vh, 5rem);
+    font-weight: 700;
+    color: #4A4A4A;
+    background: #F0F7FF;
+    border: 4px solid #BDE0FE;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 0 #BDE0FE;
+}
+.hangul-block-accent {
+    background: #FFF0F0;
+    border-color: #FFB7B2;
+    box-shadow: 0 4px 0 #FFB7B2;
+    color: #E05A5A;
+}
+.hangul-block-question {
+    background: #FFF1AA;
+    border-color: #F1C40F;
+    box-shadow: 0 4px 0 #F1C40F;
+    color: #E67E22;
+    animation: pulseQuestion 1.5s infinite;
+}
+.hangul-plus {
+    font-size: clamp(1.6rem, 6vh, 3rem);
+    font-weight: 700;
+    color: #7A869A;
+}
+.hangul-picture {
+    font-size: clamp(3rem, 14vh, 7rem);
+    line-height: 1;
+}
+.hangul-big {
+    font-size: clamp(3rem, 16vh, 8rem);
+    min-width: 1.3em;
+}
+.game-view .btn-option.hangul-option {
+    font-size: clamp(1.4rem, 4.6vh, 2.6rem);
+}
+
+/* ---------- 도형 돌리기 ---------- */
+.rotate-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(4px, 1vh, 12px);
+}
+.rotate-target {
+    --cell: clamp(26px, 6.5vh, 52px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: calc(var(--cell) * 4.6);
+    min-height: calc(var(--cell) * 4.6);
+    padding: calc(var(--cell) * 0.3);
+    background: #F7FBFF;
+    border: 4px dashed #BDE0FE;
+    border-radius: var(--radius-md);
+}
+.rotate-note {
+    font-size: clamp(0.95rem, 2.4vh, 1.3rem);
+    color: #7A869A;
+}
+.rotate-shape {
+    display: grid;
+    gap: 3px;
+}
+.rotate-cell {
+    position: relative;
+    background: #5B8DEF;
+    border-radius: 6px;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+}
+.rotate-cell-mark::after {
+    content: "⭐";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--cell) * 0.7);
+    line-height: 1;
+}
+.game-view .btn-option.rotate-option {
+    --cell: clamp(14px, 4vh, 30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--cell) * 4.8);
+    padding: 8px;
+}
+
+/* ---------- 반대로 눌러요 ---------- */
+.opposite-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.opposite-card {
+    width: clamp(120px, 30vh, 260px);
+    height: clamp(120px, 30vh, 260px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(4rem, 18vh, 10rem);
+    line-height: 1;
+    background: #FFFFFF;
+    border: 10px solid #E2E8F0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: background 0.15s, border-color 0.15s;
+}
+.opposite-card.show {
+    animation: opposite-pop 0.25s ease-out;
+}
+@keyframes opposite-pop {
+    from { transform: scale(0.8); opacity: 0.4; }
+    to { transform: scale(1); opacity: 1; }
+}
+.opposite-card.rule-same {
+    border-color: #6BCB77;
+}
+.opposite-card.rule-opposite {
+    border-color: #FF6B6B;
+}
+.opposite-card.flash-ok {
+    background: #E8F8F0;
+}
+.opposite-card.flash-bad {
+    background: #FFECEC;
+}
+.opposite-progress {
+    margin-top: clamp(4px, 1vh, 12px);
+    font-size: clamp(1rem, 2.8vh, 1.5rem);
+    font-weight: 700;
+    color: #5B6CC2;
+    min-height: 1.4em;
+    white-space: pre;
+}
+.opposite-buttons {
+    display: flex;
+    gap: clamp(12px, 3vw, 40px);
+    margin-top: clamp(6px, 1.6vh, 20px);
+}
+.opposite-btn {
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: clamp(10px, 2.4vh, 26px) clamp(24px, 6vw, 70px);
+    font-size: clamp(1.6rem, 5.5vh, 3rem);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+    touch-action: manipulation;
+}
+.opposite-btn:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
+.opposite-day {
+    background: #FFE681;
+    color: #7A5A00;
+}
+.opposite-night {
+    background: #3D4A8A;
+    color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .numline-frog.jump,
+    .opposite-card.show,
+    .hangul-block-question {
+        animation: none;
+    }
+}

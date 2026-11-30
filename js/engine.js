@@ -125,7 +125,11 @@ const adaptive = {
         clock: { max: 4, names: ['정각·30분', '15분 단위', '10분 단위', '5분 단위'] },
         sequence: { max: 3, names: ['쉬운 규칙', '뛰어 세기', '어려운 규칙'] },
         sudoku: { max: 1, names: ['기본'] },
-        magic: { max: 2, names: ['빈칸 1개', '빈칸 2개'] }
+        magic: { max: 2, names: ['빈칸 1개', '빈칸 2개'] },
+        numberLine: { max: 3, names: ['0부터 10까지', '0부터 20까지', '0부터 100까지'] },
+        hangul: { max: 3, names: ['소리 합치기', '받침 붙이기', '글자 나누기'] },
+        rotate: { max: 3, names: ['4칸 블록', '5칸 블록', '거울 모양 구별'] },
+        opposite: { max: 3, names: ['천천히 반대로', '빠르게 반대로', '규칙이 바뀌어요'] }
     },
     windowSize: 5,
 
@@ -183,7 +187,11 @@ const missions = {
         { type: 'sudoku', kind: 'correct', count: 3, text: '스도쿠 3번 풀기' },
         { type: 'magic', kind: 'correct', count: 3, text: '마법의 숫자 3번 찾기' },
         { type: 'maze', kind: 'win', count: 1, text: '미로 1번 탈출하기' },
-        { type: 'photoPuzzle', kind: 'win', count: 1, text: '사진 퍼즐 1번 완성하기' }
+        { type: 'photoPuzzle', kind: 'win', count: 1, text: '사진 퍼즐 1번 완성하기' },
+        { type: 'numberLine', kind: 'correct', count: 5, text: '수직선에서 숫자 5개 찾기' },
+        { type: 'hangul', kind: 'correct', count: 5, text: '한글 소리 블록 5개 맞히기' },
+        { type: 'rotate', kind: 'correct', count: 4, text: '도형 4개 돌려 맞히기' },
+        { type: 'opposite', kind: 'correct', count: 2, text: '반대로 눌러요 2판 통과하기' }
     ],
 
     todayKey() {
@@ -288,7 +296,8 @@ const rewards = {
 const ui = {
     viewIds: {
         flag: 'flag-view', animal: 'animal-view', clock: 'clock-view', sequence: 'sequence-view',
-        sudoku: 'sudoku-view', magic: 'magic-view', maze: 'maze-view', photoPuzzle: 'photo-puzzle-view'
+        sudoku: 'sudoku-view', magic: 'magic-view', maze: 'maze-view', photoPuzzle: 'photo-puzzle-view',
+        numberLine: 'numline-view', hangul: 'hangul-view', rotate: 'rotate-view', opposite: 'opposite-view'
     },
 
     toast(message, size = 'normal') {
@@ -319,6 +328,13 @@ const ui = {
         setTimeout(() => star.remove(), 1100);
     },
 
+    // 작은 화면에서 힌트가 화면 밖에 열리면 힌트가 보이도록 본문을 스크롤합니다.
+    revealHint(type) {
+        const view = document.getElementById(this.viewIds[type]);
+        const hint = view && view.querySelector('.hint-section:not(.hidden)');
+        if (hint) hint.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    },
+
     updateLevelBadge(type) {
         if (!adaptive.games[type]) return;
         const view = document.getElementById(this.viewIds[type]);
@@ -330,8 +346,19 @@ const ui = {
             badge.className = 'level-badge';
             header.insertBefore(badge, header.querySelector('.score-board'));
         }
+        // 좁은 화면에서는 CSS가 .lv-name을 숨기고 "레벨 N"만 보여 줍니다.
         const max = adaptive.games[type].max;
-        badge.textContent = max > 1 ? `레벨 ${adaptive.level(type)} · ${adaptive.levelName(type)}` : adaptive.levelName(type);
+        badge.innerHTML = '';
+        const num = document.createElement('span');
+        num.className = 'lv-num';
+        num.textContent = max > 1 ? `레벨 ${adaptive.level(type)}` : adaptive.levelName(type);
+        badge.appendChild(num);
+        if (max > 1) {
+            const name = document.createElement('span');
+            name.className = 'lv-name';
+            name.textContent = ` · ${adaptive.levelName(type)}`;
+            badge.appendChild(name);
+        }
     },
 
     renderHome() {

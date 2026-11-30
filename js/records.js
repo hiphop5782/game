@@ -300,7 +300,11 @@ const quizRecorder = {
         clock: { name: '시계 읽기', get: () => clockGame },
         sequence: { name: '숫자 패턴 맞추기', get: () => sequenceGame },
         sudoku: { name: '미니 스도쿠', get: () => sudokuGame },
-        magic: { name: '마법의 숫자', get: () => magicGame }
+        magic: { name: '마법의 숫자', get: () => magicGame },
+        numberLine: { name: '수직선 점프', get: () => numberLineGame },
+        hangul: { name: '한글 소리 블록', get: () => hangulGame },
+        rotate: { name: '도형 돌리기', get: () => rotateGame },
+        opposite: { name: '반대로 눌러요', get: () => oppositeGame }
     },
     session: null,
 
@@ -312,7 +316,10 @@ const quizRecorder = {
             game.toggleHint = function (...args) {
                 const result = originalToggle.apply(this, args);
                 const hintOpen = this.hintVisible || this.hintLevel > 0;
-                if (hintOpen) quizRecorder.noteHint(type, this.totalQuestions);
+                if (hintOpen) {
+                    quizRecorder.noteHint(type, this.totalQuestions);
+                    ui.revealHint(type);
+                }
                 return result;
             };
         });

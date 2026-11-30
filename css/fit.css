@@ -1,0 +1,522 @@
+/* =========================================================
+   [화면 맞춤] 게임 화면이 스크롤 없이 한 화면에 들어오게 합니다.
+   app.css 다음에 불러와서 크기 관련 값만 덮어씁니다.
+   - .game-view: 게임 화면 전체 높이를 화면 높이(100dvh)에 맞춥니다.
+   - 글자, 여백, 그림 크기가 화면 높이(vh)에 따라 줄었다 늘었다 합니다.
+   - .quiz-layout: 가로로 넓은 화면에서는 그림(왼쪽)과 보기(오른쪽)를 나란히 둡니다.
+   - 그래도 넘치는 아주 작은 화면에서는 게임 본문 안에서만 스크롤됩니다.
+   ========================================================= */
+:root {
+    --page-pad: clamp(8px, 1.5vh, 20px);
+    --fit-gap: clamp(6px, 1.6vh, 24px);
+}
+.app-container {
+    padding: var(--page-pad) clamp(10px, 2vw, 20px);
+    min-height: 100dvh;
+}
+.view.game-view {
+    padding: 0;
+}
+.game-view.active {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 2 * var(--page-pad));
+    overflow: hidden;
+}
+
+/* 머리줄 */
+.game-view .game-header {
+    flex: none;
+    margin: 0 0 var(--fit-gap);
+    padding: clamp(6px, 1.2vh, 20px) clamp(10px, 2vw, 25px);
+    border-radius: var(--radius-md);
+}
+.game-view .btn-back,
+.game-view .score-board {
+    font-size: clamp(1rem, 2.6vh, 1.8rem);
+    padding: clamp(4px, 1vh, 10px) clamp(10px, 1.5vw, 20px);
+}
+.game-view .level-badge {
+    font-size: clamp(0.9rem, 2.2vh, 1.3rem);
+    padding: clamp(4px, 0.9vh, 10px) clamp(8px, 1.2vw, 16px);
+}
+
+/* 본문 */
+.game-view .game-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    justify-content: center;
+    padding: clamp(10px, 2.2vh, 40px) clamp(12px, 2.5vw, 40px);
+    border-radius: var(--radius-md);
+}
+.game-view .question-text {
+    font-size: clamp(1.2rem, 4vh, 2.5rem);
+    margin-bottom: var(--fit-gap);
+}
+.game-view .game-main-row {
+    min-height: 0;
+    gap: var(--fit-gap);
+}
+.game-view .options-grid {
+    margin-top: var(--fit-gap);
+    gap: clamp(6px, 1.4vh, 20px);
+}
+.game-view .btn-option {
+    padding: clamp(6px, 1.8vh, 25px) 10px;
+    font-size: clamp(1.05rem, 3.2vh, 1.8rem);
+    border-width: 3px;
+    min-width: 0;
+}
+/* 스도쿠 보기 버튼 안쪽은 JS가 인라인 스타일로 그려서 !important로 줄입니다. */
+.game-view #sudoku-options .btn-option > div {
+    gap: clamp(6px, 1.2vw, 30px) !important;
+    flex-wrap: wrap;
+}
+.game-view #sudoku-options .btn-option span[style*="font-size"] {
+    font-size: clamp(1.3rem, 4vh, 2.5rem) !important;
+}
+.game-view .action-buttons {
+    margin-top: var(--fit-gap);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(8px, 1.4vh, 20px);
+}
+.game-view .btn-action {
+    padding: clamp(6px, 1.5vh, 20px) clamp(14px, 2.5vw, 40px);
+    font-size: clamp(1.05rem, 3vh, 1.8rem);
+    border-radius: var(--radius-md);
+}
+.game-view .feedback-text {
+    margin-top: clamp(4px, 1vh, 25px);
+    font-size: clamp(1.05rem, 3vh, 2rem);
+    min-height: 1.4em;
+}
+.game-view .hint-section {
+    padding: clamp(8px, 1.5vh, 20px);
+}
+/* 힌트 제목과 글은 HTML에 인라인 크기가 있어서 !important로 줄입니다. */
+.game-view .hint-section h3 {
+    font-size: clamp(1.1rem, 3vh, 2.2rem) !important;
+    margin-bottom: clamp(4px, 1vh, 15px) !important;
+}
+.game-view .hint-section p {
+    font-size: clamp(1rem, 2.6vh, 2rem) !important;
+}
+.game-view #hint-image {
+    max-height: 18vh;
+    margin-bottom: clamp(4px, 1vh, 15px);
+}
+
+/* 그림 영역 크기 */
+.game-view .flag-wrapper,
+.game-view .grid-wrapper,
+.game-view .sequence-wrapper,
+.game-view .clock-wrapper {
+    margin-bottom: 0;
+}
+.game-view .flag-container {
+    height: clamp(90px, 30vh, 240px);
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 3 / 2;
+    border-width: 4px;
+}
+.game-view .flag-container .fi {
+    width: 100%;
+    height: 100%;
+    font-size: inherit;
+    background-size: cover;
+}
+.game-view #animal-emoji {
+    font-size: min(9rem, 20vh) !important;
+}
+.game-view .number-card {
+    width: clamp(44px, 10vh, 80px);
+    height: clamp(54px, 12.5vh, 100px);
+    font-size: clamp(1.5rem, 6vh, 3.5rem);
+}
+.game-view .sequence-wrapper {
+    gap: clamp(6px, 1.4vh, 15px);
+}
+.game-view .grid-3x3 {
+    gap: clamp(6px, 1.4vh, 15px);
+    padding: clamp(8px, 1.8vh, 20px);
+}
+.game-view .grid-cell {
+    width: clamp(42px, 9vh, 80px);
+    height: clamp(42px, 9vh, 80px);
+    font-size: clamp(1.4rem, 5vh, 3rem) !important;
+}
+
+/* 시계: 모든 크기를 시계 지름(--clock)에 비례하게 */
+.game-view .analog-clock {
+    --clock: min(600px, 52vh, 80vw);
+    width: var(--clock);
+    height: var(--clock);
+    border-width: calc(var(--clock) * 0.047);
+}
+.game-view .center-dot {
+    width: calc(var(--clock) * 0.067);
+    height: calc(var(--clock) * 0.067);
+}
+.game-view .hour-hand {
+    width: calc(var(--clock) * 0.04);
+    height: calc(var(--clock) * 0.25);
+    margin-left: calc(var(--clock) * -0.02);
+}
+.game-view .min-hand {
+    width: calc(var(--clock) * 0.027);
+    height: calc(var(--clock) * 0.383);
+    margin-left: calc(var(--clock) * -0.0135);
+}
+.game-view .num-wrapper {
+    padding-top: calc(var(--clock) * 0.02);
+}
+.game-view .hour-text {
+    font-size: calc(var(--clock) * 0.12);
+}
+.game-view .minute-text {
+    font-size: calc(var(--clock) * 0.055);
+}
+
+/* 가로로 넓은 화면: 그림은 왼쪽, 보기와 버튼과 힌트는 오른쪽 */
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) {
+    .game-view .quiz-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        /* 오른쪽 열(보기, 버튼, 힌트)을 위아래 빈칸(1fr) 사이에 두어 세로 가운데에 놓습니다. */
+        grid-template-areas:
+            "q q"
+            "stage ."
+            "stage opts"
+            "stage actions"
+            "stage hint"
+            "stage ."
+            "fb fb";
+        grid-template-rows: auto 1fr auto auto auto 1fr auto;
+        column-gap: clamp(16px, 3vw, 48px);
+    }
+    .game-view .quiz-layout .btn-option {
+        padding: clamp(8px, 2.6vh, 28px) 10px;
+        font-size: clamp(1.1rem, 3.8vh, 2rem);
+    }
+    .quiz-layout > .question-text { grid-area: q; }
+    .quiz-layout > :not(.question-text):not(.game-main-row):not(.feedback-text) {
+        grid-area: stage;
+        align-self: center;
+    }
+    .quiz-layout .game-main-row,
+    .quiz-layout .game-left-col,
+    .quiz-layout .game-right-col {
+        display: contents;
+    }
+    .quiz-layout .options-grid {
+        grid-area: opts;
+        margin-top: 0;
+        justify-self: center;
+    }
+    .quiz-layout .action-buttons { grid-area: actions; }
+    .quiz-layout .hint-section {
+        grid-area: hint;
+        justify-self: center;
+        align-self: start;
+        margin-top: var(--fit-gap);
+    }
+    .quiz-layout > .feedback-text { grid-area: fb; }
+    .game-view .quiz-layout .flag-container {
+        height: clamp(90px, 40vh, 320px);
+    }
+    .game-view .quiz-layout .grid-cell {
+        width: clamp(42px, 12vh, 100px);
+        height: clamp(42px, 12vh, 100px);
+    }
+    .game-view .clock-wrapper {
+        flex: none;
+        width: auto;
+    }
+    .game-view .analog-clock {
+        --clock: min(600px, 60vh, 45vw);
+    }
+}
+
+/* 미로 */
+.game-view .maze-panel {
+    gap: clamp(6px, 1.4vh, 20px);
+}
+.game-view .maze-board {
+    --maze-size: max(200px, min(88vw, 520px, calc(100dvh - 430px)));
+}
+.game-view .maze-stat,
+.game-view .maze-difficulty-btn {
+    padding: clamp(4px, 0.9vh, 10px) clamp(10px, 1.4vw, 18px);
+    font-size: clamp(0.95rem, 2.2vh, 1.35rem);
+}
+.game-view .maze-controls {
+    grid-template-columns: repeat(3, clamp(48px, 8vh, 72px));
+    gap: clamp(4px, 1vh, 10px);
+}
+.game-view .maze-move-btn {
+    width: clamp(48px, 8vh, 72px);
+    height: clamp(42px, 7vh, 62px);
+    font-size: clamp(1.3rem, 3.6vh, 2rem);
+}
+.game-view .maze-feedback {
+    min-height: 1.4em;
+    font-size: clamp(1rem, 2.6vh, 1.5rem);
+}
+/* 넓은 화면에서는 미로판을 왼쪽, 상태와 버튼을 오른쪽에 둡니다. */
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) {
+    .game-view .maze-panel {
+        display: grid;
+        grid-template-columns: auto minmax(220px, 360px);
+        grid-template-areas:
+            "board status"
+            "board diff"
+            "board actions"
+            "board controls"
+            "board feedback";
+        grid-template-rows: auto auto auto auto 1fr;
+        justify-content: center;
+        align-items: center;
+        column-gap: clamp(16px, 3vw, 40px);
+    }
+    .game-view .maze-board {
+        grid-area: board;
+        --maze-size: max(200px, min(600px, calc(100dvh - 2 * var(--page-pad) - 190px), 55vw));
+    }
+    .game-view .maze-status-row { grid-area: status; }
+    .game-view .maze-difficulty-row { grid-area: diff; }
+    .game-view .maze-panel > .action-buttons { grid-area: actions; margin-top: 0; }
+    .game-view .maze-controls { grid-area: controls; }
+    .game-view .maze-feedback { grid-area: feedback; align-self: start; }
+}
+
+/* 사진 퍼즐 */
+.game-view .photo-puzzle-panel {
+    gap: clamp(6px, 1.4vh, 22px);
+}
+.game-view .photo-puzzle-board,
+.game-view .photo-puzzle-tray {
+    --puzzle-size: max(160px, min(42vw, 420px, calc(100dvh - 330px)));
+}
+.game-view .photo-puzzle-field,
+.game-view .photo-puzzle-field input {
+    font-size: clamp(0.95rem, 2.2vh, 1.1rem);
+}
+.game-view .photo-puzzle-field input {
+    padding: clamp(4px, 1vh, 10px) 12px;
+}
+.game-view .photo-puzzle-area h3 {
+    font-size: clamp(1rem, 2.4vh, 1.4rem);
+}
+.game-view .photo-puzzle-feedback {
+    min-height: 1.4em;
+    font-size: clamp(1rem, 2.6vh, 1.35rem);
+}
+
+/* 세로로 긴 휴대폰 */
+@media screen and (max-width: 600px) {
+    /* 보기 버튼은 2칸으로 유지해서 높이를 아낍니다. */
+    .game-view .options-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .game-view .btn-option {
+        white-space: normal;
+    }
+    .game-view .photo-puzzle-board,
+    .game-view .photo-puzzle-tray {
+        --puzzle-size: max(140px, min(86vw, 420px, calc((100dvh - 330px) / 2)));
+    }
+}
+
+/* 세로 화면(휴대폰, 세로 태블릿) */
+@media (max-aspect-ratio: 1/1) {
+    /* 시계 보기 4개가 인라인 스타일로 한 줄씩 쌓여 있어서 2칸으로 바꿉니다. */
+    .game-view #clock-options {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        max-width: 600px;
+    }
+    .game-view #clock-feedback {
+        min-height: 1.4em !important;
+    }
+    .game-view .analog-clock {
+        --clock: min(560px, 40vh, 78vw);
+    }
+
+    /* 미로와 사진 퍼즐은 안내 문장을 숨겨 판을 크게 씁니다. */
+    #maze-view .question-text,
+    #photo-puzzle-view .question-text {
+        display: none;
+    }
+
+    /* 미로: 힌트/새 미로 버튼을 방향키 옆에 둡니다. */
+    .game-view .maze-panel {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-areas:
+            "status status"
+            "diff diff"
+            "board board"
+            "actions controls"
+            "feedback feedback";
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+        column-gap: clamp(10px, 4vw, 30px);
+    }
+    .game-view .maze-status-row { grid-area: status; }
+    .game-view .maze-difficulty-row { grid-area: diff; flex-wrap: nowrap; gap: 6px; }
+    .game-view .maze-board {
+        grid-area: board;
+        --maze-size: max(200px, min(92vw, 560px, calc(100dvh - 575px)));
+    }
+    .game-view .maze-panel > .action-buttons {
+        grid-area: actions;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        margin-top: 0;
+        gap: 8px;
+    }
+    .game-view .maze-panel > .action-buttons .btn-action {
+        white-space: nowrap;
+        font-size: clamp(1rem, 2.4vh, 1.4rem);
+        padding: clamp(6px, 1.2vh, 14px) 14px;
+    }
+    .game-view .maze-feedback {
+        min-height: 1.2em;
+    }
+    .game-view .maze-controls { grid-area: controls; }
+    .game-view .maze-feedback { grid-area: feedback; }
+
+    /* 사진 퍼즐: 조각 상자는 판 아래의 가로 띠로 만들어 옆으로 넘겨 봅니다. */
+    /* 사진 고르기는 한 줄 전체, 줄·칸·버튼은 다음 한 줄에 */
+    .game-view .photo-puzzle-controls {
+        gap: 8px;
+        align-items: center;
+    }
+    .game-view .photo-puzzle-field {
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+    }
+    .game-view .photo-puzzle-field:first-child {
+        flex: 1 1 100%;
+    }
+    .game-view .photo-puzzle-field:first-child input {
+        flex: 1;
+        min-width: 0;
+    }
+    .game-view .photo-puzzle-field input[type="number"] {
+        min-width: 0;
+        width: 3.2em;
+        padding: 6px;
+    }
+    .game-view .photo-puzzle-controls .btn-action {
+        padding: 8px 14px;
+        font-size: clamp(1rem, 2.4vh, 1.3rem);
+        white-space: nowrap;
+    }
+    .game-view .photo-puzzle-stage {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        justify-items: center;
+    }
+    .game-view .photo-puzzle-area h3 {
+        display: none;
+    }
+    .game-view .photo-puzzle-board {
+        --puzzle-size: max(180px, min(92vw, 560px, calc(100dvh - 520px)));
+    }
+    .game-view .photo-puzzle-tray {
+        --puzzle-size: min(92vw, 560px);
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        min-height: 0;
+        height: clamp(70px, 11vh, 110px);
+        gap: 6px;
+        padding: 6px;
+    }
+    .game-view .photo-puzzle-tray > .photo-puzzle-piece {
+        flex: none;
+        width: auto;
+        height: 100%;
+    }
+    .game-view .rotate-target {
+        --cell: clamp(22px, 5.5vh, 48px);
+    }
+}
+
+/* 휴대폰 폭에서 가로로 넘치던 작은 요소들 */
+@media screen and (max-width: 600px) {
+    .game-view .maze-difficulty-btn {
+        padding: 4px 8px;
+        font-size: 0.9rem;
+    }
+    .game-view .maze-panel {
+        column-gap: 10px;
+    }
+    .game-view .maze-controls {
+        grid-template-columns: repeat(3, 56px);
+    }
+    .game-view .maze-move-btn {
+        width: 56px;
+    }
+    .game-view .photo-puzzle-field input[type="file"] {
+        max-width: 100%;
+        font-size: 0.85rem;
+    }
+}
+
+/* 휴대폰 폭: 레벨 배지는 "레벨 N"만 보여 줘서 머리줄을 한 줄로 유지합니다. */
+@media screen and (max-width: 600px) {
+    .game-view .game-header {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+    .game-view .level-badge {
+        order: 0;
+        width: auto;
+        white-space: nowrap;
+    }
+    .game-view .level-badge .lv-name {
+        display: none;
+    }
+    .game-view .btn-back,
+    .game-view .score-board {
+        white-space: nowrap;
+    }
+}
+
+/* 아주 낮은 화면(가로로 든 휴대폰) */
+@media (max-height: 500px) {
+    #maze-view .question-text,
+    #photo-puzzle-view .question-text {
+        display: none;
+    }
+    .game-view .analog-clock {
+        --clock: min(600px, 44vh, 45vw);
+    }
+    .game-view #clock-options {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+    }
+    .game-view #clock-feedback {
+        min-height: 1.2em !important;
+    }
+    .game-view .maze-status-row {
+        display: none;
+    }
+    .game-view .photo-puzzle-board,
+    .game-view .photo-puzzle-tray {
+        --puzzle-size: max(140px, min(42vw, calc(100dvh - 250px)));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .view {
+        animation: none;
+    }
+}
